@@ -313,10 +313,14 @@
     .section-lead { margin: 0; max-width: 62ch; color: var(--muted); font-size: 16px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 16px;
       margin-top: 26px;
     }
+    /* 5 cards: 3 na primeira linha (Dump, FXAP, Fix 3D) e 2 mais largos na segunda
+       (Compactação, Upload). */
+    .grid .card { grid-column: span 2; }
+    .grid .card:nth-child(n+4) { grid-column: span 3; }
     .card {
       background: linear-gradient(180deg, #171a22 0%, #11131a 100%);
       border: 1px solid var(--line);
@@ -408,10 +412,19 @@
 
     main { flex: 1 0 auto; }
 
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid .card, .grid .card:nth-child(n+4) { grid-column: span 1; }
+      .grid .card:nth-child(5) { grid-column: span 2; }
+    }
     @media (max-width: 880px) {
       .hero { grid-template-columns: 1fr; padding-top: 34px; }
       .stage { height: clamp(290px, 74vw, 420px); }
       .hero-meta { gap: 8px 16px; }
+    }
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+      .grid .card:nth-child(5) { grid-column: auto; }
     }
     @media (max-width: 560px) {
       .site-header { padding-top: 16px; }
@@ -474,6 +487,22 @@
           </div>
           <h3>Dump local</h3>
           <p>Baixa os recursos do servidor informado, retoma downloads interrompidos e valida a integridade dos arquivos na sua pasta de saída.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3>Quebra de FXAP</h3>
+          <p>Decifra recursos protegidos por <strong>FXAP (Escrow)</strong> — as camadas externa e interna, incluindo scripts Lua — com ChaCha20/HMAC-SHA256, e remove o marcador <code>.fxap</code> quando todos os arquivos do recurso são decifrados.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5"/><path d="M12 12v9"/></svg>
+          </div>
+          <h3>Fix 3D</h3>
+          <p>Corrige buffers de vértices de modelos 3D do RAGE (<code>.ydr</code>, <code>.ydd</code> e <code>.yft</code>) afetados pelo escrow/FXAP, restaurando as posições e normais da geometria.</p>
         </article>
 
         <article class="card">
