@@ -7,13 +7,11 @@
   <meta name="description" content="The Dumper é um aplicativo local para Windows que baixa, decifra (FXAP), corrige (Fix 3D) e compacta em .zip os recursos do seu próprio servidor FiveM. O envio ao seu Google Drive é opcional e usa o escopo mínimo drive.file.">
   <meta name="theme-color" content="#08090c">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://telin0007.github.io/thedumper/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="The Dumper">
   <meta property="og:title" content="The Dumper — do servidor FiveM ao seu Drive, sob o seu controle">
   <meta property="og:description" content="Aplicativo local para Windows que baixa, decifra (FXAP), corrige (Fix 3D) e compacta em .zip os recursos do seu próprio servidor FiveM, com envio opcional ao seu Google Drive.">
-  <meta property="og:url" content="https://telin0007.github.io/thedumper/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230b0c10'/%3E%3Cpath d='M32 13v25M21 29l11 11 11-11M17 51h30' fill='none' stroke='%23f2b84b' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script type="application/ld+json">
@@ -23,8 +21,7 @@
     "name": "The Dumper",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Windows",
-    "description": "Aplicativo local para Windows que baixa recursos do próprio servidor FiveM, decifra arquivos FXAP, recupera modelos 3D afetados, compacta o dump em .zip e opcionalmente envia o arquivo ao Google Drive do usuário com o escopo drive.file.",
-    "url": "https://telin0007.github.io/thedumper/"
+    "description": "Aplicativo local para Windows que baixa recursos do próprio servidor FiveM, decifra arquivos FXAP, recupera modelos 3D afetados, compacta o dump em .zip e opcionalmente envia o arquivo ao Google Drive do usuário com o escopo drive.file."
   }
   </script>
   <style>
@@ -1043,8 +1040,8 @@
     <section class="specs wrap" aria-label="Resumo técnico">
       <dl class="specs-grid">
         <div class="spec">
-          <dt>100% Rust</dt>
-          <dd>Núcleo nativo para Windows, sem Node.js nem runtime extra.</dd>
+          <dt>Núcleo em Rust</dt>
+          <dd>Aplicativo nativo para Windows; utilitários opcionais (como o rclone) só são usados quando precisam.</dd>
         </div>
         <div class="spec">
           <dt>Local</dt>
@@ -1178,7 +1175,7 @@
             </span>
           </div>
           <h3>Upload só quando você manda</h3>
-          <p>Envia o <code>.zip</code> para a pasta <code>The Dumper</code> na sua própria conta Google, com OAuth e o escopo mínimo <code>drive.file</code>. Só acontece depois que você autoriza.</p>
+          <p>Recurso opcional: envia o <code>.zip</code> (sem o <code>Grants.txt</code>) para a pasta <code>The Dumper</code> na sua própria conta Google, com OAuth e o escopo mínimo <code>drive.file</code>. Só acontece depois que você autoriza, e o botão aparece no app quando o upload está habilitado.</p>
         </article>
       </div>
 
@@ -1222,7 +1219,7 @@
             <span class="step-ghost" aria-hidden="true">03</span>
           </div>
           <h3>Compacte e guarde</h3>
-          <p>O dump vira um <code>.zip</code> com progresso visível. Opcionalmente, envie para o seu Google Drive com um clique.</p>
+          <p>O dump vira um <code>.zip</code> com progresso visível. Se o upload estiver habilitado no app, envie para o seu Google Drive com um clique.</p>
           <span class="step-tag">.zip → seu Google Drive</span>
         </li>
       </ol>

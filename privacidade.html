@@ -7,13 +7,11 @@
   <meta name="description" content="Política de Privacidade do The Dumper: aplicativo local para Windows que usa o escopo drive.file do Google Drive somente para enviar o .zip criado pelo próprio usuário.">
   <meta name="theme-color" content="#08090c">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://telin0007.github.io/thedumper/privacidade.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="The Dumper">
   <meta property="og:title" content="Política de Privacidade — The Dumper">
   <meta property="og:description" content="Como o The Dumper trata dados e usa o escopo drive.file do Google Drive.">
-  <meta property="og:url" content="https://telin0007.github.io/thedumper/privacidade.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230b0c10'/%3E%3Cpath d='M32 13v25M21 29l11 11 11-11M17 51h30' fill='none' stroke='%23f2b84b' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
@@ -257,9 +255,9 @@
           <p>Na prática, o aplicativo usa esse acesso apenas para:</p>
           <ul>
             <li>criar a pasta <code>The Dumper</code> (e subpastas por data/hora) no Google Drive do usuário;</li>
-            <li>enviar para essa pasta o arquivo <code>.zip</code> gerado localmente a partir do dump do servidor FiveM do próprio usuário.</li>
+            <li>enviar para essa pasta o arquivo <code>.zip</code> gerado localmente a partir do dump do servidor FiveM do próprio usuário (o <code>Grants.txt</code> fica só no computador do usuário e não entra no <code>.zip</code>).</li>
           </ul>
-          <p>O aplicativo <strong>não lê, não altera, não compartilha e não exclui</strong> outros arquivos do Google Drive do usuário. Ele também não acessa contatos, e-mails, calendário ou qualquer outro serviço do Google.</p>
+          <p>O aplicativo <strong>não lê, não altera, não compartilha e não exclui</strong> outros arquivos do Google Drive do usuário. Ele também não acessa contatos, e-mails, calendário ou qualquer outro serviço do Google. O upload é um recurso opcional e só fica disponível no app quando o aplicativo OAuth está publicado e habilitado.</p>
         </section>
 
         <section id="uso" aria-labelledby="uso-title">
@@ -271,16 +269,19 @@
         <section id="armazenamento" aria-labelledby="armazenamento-title">
           <h2 id="armazenamento-title"><span class="sec-num">03</span> Armazenamento local</h2>
           <ul>
-            <li><strong>Token OAuth do Google Drive:</strong> fica armazenado localmente, apenas no computador do usuário, no arquivo <code>%APPDATA%\rclone\rclone.conf</code> do perfil do Windows.</li>
+            <li><strong>Token OAuth do Google Drive:</strong> fica armazenado localmente, apenas no computador do usuário, no arquivo <code>%APPDATA%\rclone\rclone.conf</code> do perfil do Windows, de forma <strong>ofuscada</strong> pelo próprio rclone (não é criptografia forte; a proteção vem das permissões do perfil do Windows).</li>
             <li><strong>Token do servidor FiveM:</strong> quando o usuário escolhe lembrar, é salvo no <code>%APPDATA%\TheDumper\config.json</code> local, cifrado com a DPAPI do Windows.</li>
-            <li><strong>Dump e arquivo .zip:</strong> ficam na pasta de saída escolhida pelo usuário no próprio computador. O <code>.zip</code> criado exclusivamente para o upload é apagado automaticamente após o envio bem-sucedido.</li>
+            <li><strong>Dump e arquivo .zip:</strong> ficam na pasta de saída escolhida pelo usuário no próprio computador (por padrão, <code>Saida\</code> ao lado do executável do app). O <code>.zip</code> criado exclusivamente para o upload é apagado automaticamente após o envio bem-sucedido.</li>
+            <li><strong>Sessão, logs e relatórios:</strong> checkpoint, manifest, logs e histórico de relatórios ficam na pasta <code>.the-dumper\</code> ao lado do executável (ou na pasta indicada em <code>--session-dir</code>). O <code>Grants.txt</code> (tokens de grants) fica apenas local, na pasta do dump, e <strong>não é incluído no .zip</strong> nem enviado ao Google Drive.</li>
+            <li><strong>Configurações do app:</strong> servidor, opções e preferências ficam em <code>%APPDATA%\TheDumper\config.json</code>.</li>
           </ul>
-          <p>O desenvolvedor não tem acesso a esses arquivos nem ao token do Google do usuário.</p>
+          <p>O desenvolvedor não tem acesso a esses arquivos nem ao token do Google do usuário. Como o app grava <code>Saida\</code> e <code>.the-dumper\</code> ao lado do executável, não o instale em <code>Program Files</code>: use uma pasta própria com permissão de escrita (por exemplo, <code>C:\TheDumper\</code>).</p>
         </section>
 
         <section id="compartilhamento" aria-labelledby="compartilhamento-title">
           <h2 id="compartilhamento-title"><span class="sec-num">04</span> Compartilhamento de dados</h2>
-          <p>O The Dumper não vende, aluga ou compartilha dados pessoais com terceiros. O único envio de dados ocorre entre o computador do usuário e o Google Drive da conta Google autorizada pelo próprio usuário, por meio da infraestrutura do Google. O Google trata esses dados conforme as próprias políticas de privacidade.</p>
+          <p>O The Dumper não vende, aluga ou compartilha dados pessoais com terceiros. O único envio de dados do usuário a terceiros ocorre entre o computador do usuário e o Google Drive da conta Google autorizada pelo próprio usuário, por meio da infraestrutura do Google. O Google trata esses dados conforme as próprias políticas de privacidade.</p>
+          <p>Para funcionar, o aplicativo se comunica diretamente, a partir do computador do usuário, apenas com: (i) o servidor FiveM indicado pelo próprio usuário, para baixar os recursos do dump; (ii) <code>cfx.re</code>/<code>fivem.net</code>, para resolver códigos de conexão <code>cfx.re/join/...</code>; (iii) <code>downloads.rclone.org</code>, quando o <code>rclone</code> não está instalado, para baixar o binário oficial do rclone com verificação de SHA-256; e (iv) as APIs do Google (OAuth 2.0 e Google Drive), por meio do <code>rclone</code>, somente depois que o usuário clica em Upload Google Drive e autoriza o escopo <code>drive.file</code>. O The Dumper não possui backend, telemetria nem analytics, e não envia o dump, tokens ou logs para servidores do desenvolvedor.</p>
         </section>
 
         <section id="retencao" aria-labelledby="retencao-title">
@@ -295,7 +296,7 @@
 
         <section id="seguranca" aria-labelledby="seguranca-title">
           <h2 id="seguranca-title"><span class="sec-num">06</span> Segurança</h2>
-          <p>O The Dumper armazena tokens apenas localmente no computador do usuário e usa a proteção DPAPI do Windows para o token do servidor FiveM. O acesso ao Google Drive utiliza OAuth 2.0 com o escopo mínimo <code>drive.file</code>.</p>
+          <p>O The Dumper armazena tokens apenas localmente no computador do usuário e usa a proteção DPAPI do Windows para o token do servidor FiveM. O acesso ao Google Drive utiliza OAuth 2.0 com o escopo mínimo <code>drive.file</code>; o token OAuth é mantido pelo <code>rclone</code> em <code>%APPDATA%\rclone\rclone.conf</code> de forma ofuscada (não criptografada), protegido pelas permissões do perfil do Windows, e pode ser revogado a qualquer momento. O binário do <code>rclone</code> baixado pelo app tem o SHA-256 conferido antes do uso.</p>
         </section>
 
         <section id="alteracoes" aria-labelledby="alteracoes-title">
