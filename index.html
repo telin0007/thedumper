@@ -258,6 +258,18 @@
       font-weight: 600;
     }
     .site-nav .nav-pill:hover { border-color: rgba(242, 184, 75, .55); color: var(--amber-light); background: rgba(242, 184, 75, .07); }
+    .site-nav .nav-pill.nav-buy {
+      border-color: transparent;
+      background: linear-gradient(180deg, #ffd98a 0%, #f2b84b 100%);
+      color: #1a1204;
+      font-weight: 650;
+      box-shadow: 0 8px 22px -12px rgba(242, 184, 75, .75), inset 0 1px 0 rgba(255, 255, 255, .35);
+    }
+    .site-nav .nav-pill.nav-buy:hover {
+      border-color: transparent;
+      background: linear-gradient(180deg, #ffe2a2 0%, #f6c15a 100%);
+      color: #1a1204;
+    }
 
     main { position: relative; z-index: 1; flex: 1 0 auto; }
 
@@ -912,6 +924,7 @@
     }
     @media (max-width: 720px) {
       .site-nav a[href^="#"] { display: none; }
+      .site-nav .nav-buy { display: none; }
       .header-inner { min-height: 62px; }
       h1 { font-size: clamp(34px, 9.2vw, 46px); }
       .hero-actions .btn { flex: 1 1 100%; }
@@ -957,6 +970,7 @@
       <nav class="site-nav" aria-label="Navegação principal">
         <a href="#recursos">Recursos</a>
         <a href="#como-funciona">Como funciona</a>
+        <a class="nav-pill nav-buy" href="https://discord.gg/EBQ3XwGJUU" target="_blank" rel="noopener noreferrer" aria-label="Comprar The Dumper (abre o Discord em uma nova aba)">Comprar</a>
         <a class="nav-pill" href="privacidade.html">Política de Privacidade</a>
       </nav>
     </div>
@@ -969,11 +983,14 @@
         <h1 id="hero-title">Do servidor FiveM ao seu Drive. <span class="h1-accent">Sob o seu controle.</span></h1>
         <p class="lead">Baixe os recursos do seu próprio servidor, quebre a proteção <strong>FXAP</strong>, recupere modelos 3D afetados e compacte tudo em um <code>.zip</code> — o envio ao seu Google Drive é <strong>opcional</strong> e só acontece quando você clica.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#como-funciona">
+          <a class="btn btn-primary" href="https://discord.gg/EBQ3XwGJUU" target="_blank" rel="noopener noreferrer" aria-label="Comprar The Dumper (abre o Discord em uma nova aba)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
+            Comprar The Dumper
+          </a>
+          <a class="btn btn-ghost" href="#como-funciona">
             Ver como funciona
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="privacidade.html">Política de Privacidade</a>
         </div>
         <ul class="hero-meta" aria-label="Destaques">
           <li>
@@ -1263,9 +1280,9 @@
           <p class="section-lead">Aplicativo local para Windows. Sem cadastro no desenvolvedor e sem servidores intermediários.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="#recursos">
-            Ver recursos
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+          <a class="btn btn-primary" href="https://discord.gg/EBQ3XwGJUU" target="_blank" rel="noopener noreferrer" aria-label="Comprar The Dumper (abre o Discord em uma nova aba)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
+            Comprar The Dumper
           </a>
           <a class="btn btn-ghost" href="privacidade.html">Política de Privacidade</a>
         </div>
@@ -1288,6 +1305,7 @@
         <h4>Produto</h4>
         <a href="#recursos">Recursos</a>
         <a href="#como-funciona">Como funciona</a>
+        <a href="https://discord.gg/EBQ3XwGJUU" target="_blank" rel="noopener noreferrer" aria-label="Comprar The Dumper (abre o Discord em uma nova aba)">Comprar The Dumper</a>
         <a href="#privacidade">Privacidade</a>
       </div>
       <div class="footer-col">
