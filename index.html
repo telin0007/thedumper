@@ -565,6 +565,8 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js"></script>
+  <!-- Bundle único (app + three.js) em script clássico: funciona em HTTP(S),
+       no GitHub Pages e também abrindo o arquivo localmente (file://). -->
+  <script defer src="./app.bundle.js"></script>
 </body>
 </html>
