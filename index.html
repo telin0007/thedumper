@@ -3,570 +3,1308 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Dumper — dump e backup de recursos FiveM</title>
-  <meta name="description" content="The Dumper é um aplicativo local para Windows que baixa, compacta e opcionalmente envia o dump de recursos do seu servidor FiveM para o seu próprio Google Drive.">
-  <meta property="og:title" content="The Dumper — dump e backup de recursos FiveM">
-  <meta property="og:description" content="Aplicativo local para Windows que baixa, valida e compacta recursos do seu servidor FiveM em .zip, com envio opcional ao seu próprio Google Drive.">
+  <title>The Dumper — dump e backup de recursos FiveM para Windows</title>
+  <meta name="description" content="The Dumper é um aplicativo local para Windows que baixa, decifra (FXAP), corrige (Fix 3D) e compacta em .zip os recursos do seu próprio servidor FiveM. O envio ao seu Google Drive é opcional e usa o escopo mínimo drive.file.">
+  <meta name="theme-color" content="#08090c">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://telin0007.github.io/thedumper/">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0f12'/%3E%3Cpath d='M32 10 54 32 32 54 10 32Z' fill='none' stroke='%23f2b84b' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f2b84b'/%3E%3C/svg%3E">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="The Dumper">
+  <meta property="og:title" content="The Dumper — do servidor FiveM ao seu Drive, sob o seu controle">
+  <meta property="og:description" content="Aplicativo local para Windows que baixa, decifra (FXAP), corrige (Fix 3D) e compacta em .zip os recursos do seu próprio servidor FiveM, com envio opcional ao seu Google Drive.">
+  <meta property="og:url" content="https://telin0007.github.io/thedumper/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230b0c10'/%3E%3Cpath d='M32 13v25M21 29l11 11 11-11M17 51h30' fill='none' stroke='%23f2b84b' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "The Dumper",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows",
+    "description": "Aplicativo local para Windows que baixa recursos do próprio servidor FiveM, decifra arquivos FXAP, recupera modelos 3D afetados, compacta o dump em .zip e opcionalmente envia o arquivo ao Google Drive do usuário com o escopo drive.file.",
+    "url": "https://telin0007.github.io/thedumper/"
+  }
+  </script>
   <style>
+    /* ============================================================
+       The Dumper — site público
+       Tema: obsidiana + âmbar; tipografia do sistema (sem CDN).
+       ============================================================ */
     :root {
       color-scheme: dark;
-      --bg: #0b0c10;
-      --bg-2: #101217;
-      --card: #151820;
-      --line: #262a35;
-      --text: #f2f3f5;
-      --muted: #a6abb8;
-      --muted-2: #c2c7d2;
+      --bg: #08090c;
+      --bg-deep: #050608;
+      --surface: #10131a;
+      --surface-2: #171b24;
+      --surface-3: #1d222e;
+      --line: rgba(255, 255, 255, .08);
+      --line-strong: rgba(255, 255, 255, .14);
+      --text: #f4f5f7;
+      --muted: #9aa3b2;
+      --muted-2: #c3c9d4;
       --amber: #f2b84b;
-      --amber-strong: #ffd679;
+      --amber-light: #ffd98a;
+      --amber-deep: #8a5a10;
       --blue: #7fa6ff;
+      --good: #5bd6a0;
+      --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --container: 1160px;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(900px 520px at 88% -8%, rgba(242, 184, 75, .13), transparent 62%),
-        radial-gradient(760px 480px at -8% 34%, rgba(127, 166, 255, .10), transparent 60%),
-        var(--bg);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
       color: var(--text);
-      line-height: 1.6;
+      background:
+        radial-gradient(1100px 640px at 78% -10%, rgba(242, 184, 75, .13), transparent 60%),
+        radial-gradient(900px 600px at -10% 28%, rgba(127, 166, 255, .08), transparent 62%),
+        var(--bg);
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
     }
-    ::selection { background: rgba(242, 184, 75, .35); color: #fff; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 55% at 50% 0%, #000 25%, transparent 78%);
+      mask-image: radial-gradient(ellipse 85% 55% at 50% 0%, #000 25%, transparent 78%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: .026;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    ::selection { background: rgba(242, 184, 75, .34); color: #fff; }
+
     a { color: var(--amber); text-decoration-color: rgba(242, 184, 75, .45); text-underline-offset: 3px; }
-    a:hover { color: var(--amber-strong); }
-    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+    a:hover { color: var(--amber-light); }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+    h1, h2, h3, h4, p { margin-top: 0; }
     code {
-      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-      font-size: .88em;
+      font-family: var(--mono);
+      font-size: .86em;
       padding: 2px 6px;
       border-radius: 6px;
       background: rgba(242, 184, 75, .10);
-      border: 1px solid rgba(242, 184, 75, .18);
-      color: var(--amber-strong);
+      border: 1px solid rgba(242, 184, 75, .16);
+      color: var(--amber-light);
+      white-space: nowrap;
     }
-    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: 22px; padding-right: 22px; }
+    .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: clamp(20px, 4vw, 32px); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--amber);
+      color: #1a1204;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: top .18s ease;
+    }
+    .skip-link:focus { top: 12px; color: #1a1204; }
+    section[id], main[id] { scroll-margin-top: 88px; }
 
-    /* ---------- topo ---------- */
+    /* ---------- Botões e olho ---------- */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 16px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: currentColor;
+      opacity: .65;
+    }
+    .eyebrow-green { color: var(--good); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 650;
+      letter-spacing: -.005em;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease;
+    }
+    .btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(180deg, #ffd98a 0%, #f2b84b 100%);
+      color: #1a1204;
+      box-shadow: 0 12px 32px -10px rgba(242, 184, 75, .45), inset 0 1px 0 rgba(255, 255, 255, .35);
+    }
+    .btn-primary:hover { color: #1a1204; box-shadow: 0 16px 40px -10px rgba(242, 184, 75, .6), inset 0 1px 0 rgba(255, 255, 255, .4); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, .035);
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: rgba(242, 184, 75, .55); color: var(--text); background: rgba(242, 184, 75, .07); }
+
+    /* ---------- Cabeçalho ---------- */
     .site-header {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 22px 22px 0;
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(8, 9, 12, .72);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 18px;
+      min-height: 68px;
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       color: var(--text);
       text-decoration: none;
       font-weight: 700;
-      font-size: 17px;
-      letter-spacing: -.01em;
+      font-size: 17.5px;
+      letter-spacing: -.02em;
+      flex: 0 0 auto;
     }
     .brand:hover { color: var(--text); }
     .brand-mark {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background:
-        linear-gradient(135deg, rgba(255, 214, 121, .95), rgba(242, 184, 75, .75)) padding-box,
-        linear-gradient(135deg, #ffd679, #8a5a10) border-box;
-      border: 1px solid transparent;
-      position: relative;
-      box-shadow: 0 0 24px rgba(242, 184, 75, .28);
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--amber-light);
+      background: linear-gradient(145deg, rgba(242, 184, 75, .22), rgba(242, 184, 75, .05));
+      border: 1px solid rgba(242, 184, 75, .42);
+      box-shadow: 0 0 24px rgba(242, 184, 75, .18), inset 0 1px 0 rgba(255, 255, 255, .12);
     }
-    .brand-mark::after {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      background: #0e0f12;
-      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-    }
-    .site-nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .brand-mark svg { width: 19px; height: 19px; display: block; }
+    .site-nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
     .site-nav a {
       color: var(--muted-2);
       text-decoration: none;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 500;
+      letter-spacing: -.005em;
+      white-space: nowrap;
       transition: color .18s ease;
     }
-    .site-nav a:hover { color: var(--amber-strong); }
+    .site-nav a:hover { color: var(--amber-light); }
+    .site-nav .nav-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, .03);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .site-nav .nav-pill:hover { border-color: rgba(242, 184, 75, .55); color: var(--amber-light); background: rgba(242, 184, 75, .07); }
 
-    /* ---------- hero ---------- */
+    main { position: relative; z-index: 1; flex: 1 0 auto; }
+
+    /* ---------- Hero ---------- */
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-      gap: clamp(26px, 4vw, 54px);
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+      gap: clamp(28px, 4.4vw, 62px);
       align-items: center;
-      padding-top: clamp(38px, 6vw, 74px);
-      padding-bottom: clamp(34px, 5vw, 64px);
+      padding-top: clamp(44px, 6vw, 84px);
+      padding-bottom: clamp(40px, 5vw, 66px);
     }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border: 1px solid rgba(242, 184, 75, .32);
+    .hero-copy { min-width: 0; }
+    .hero .eyebrow {
+      padding: 7px 13px 7px 11px;
+      border: 1px solid rgba(242, 184, 75, .28);
       border-radius: 999px;
-      background: rgba(242, 184, 75, .07);
-      color: var(--amber-strong);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .09em;
-      text-transform: uppercase;
+      background: rgba(242, 184, 75, .06);
+      font-size: 10.5px;
+      letter-spacing: .13em;
     }
-    .badge::before {
-      content: "";
+    .hero .eyebrow::before {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: var(--amber);
       box-shadow: 0 0 10px rgba(242, 184, 75, .9);
+      opacity: 1;
     }
     h1 {
-      font-size: clamp(46px, 7.6vw, 84px);
-      line-height: .98;
-      letter-spacing: -.045em;
-      margin: 18px 0 18px;
+      font-size: clamp(38px, 4.55vw, 60px);
+      line-height: 1.02;
+      letter-spacing: -.042em;
+      font-weight: 700;
+      margin: 0 0 20px;
       color: var(--text);
+      text-wrap: balance;
     }
-    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-      h1 {
-        background: linear-gradient(118deg, #ffffff 8%, #ffe1a6 46%, #f2b84b 82%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-    }
+    h1 .h1-accent { display: block; color: var(--amber); }
     .lead {
       margin: 0;
-      max-width: 58ch;
+      max-width: 55ch;
       color: var(--muted-2);
-      font-size: clamp(16.5px, 1.55vw, 19px);
-      line-height: 1.65;
+      font-size: clamp(16px, 1.35vw, 18px);
+      line-height: 1.68;
     }
-    .lead strong { color: var(--text); }
+    .lead strong { color: var(--text); font-weight: 600; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-size: 14.5px;
-      font-weight: 650;
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary {
-      background: linear-gradient(180deg, #ffd679, #f2b84b);
-      color: #1b1408;
-      box-shadow: 0 10px 30px rgba(242, 184, 75, .22);
-    }
-    .btn-primary:hover { color: #1b1408; box-shadow: 0 12px 34px rgba(242, 184, 75, .30); }
-    .btn-ghost {
-      background: rgba(255, 255, 255, .035);
-      border-color: var(--line);
-      color: var(--text);
-    }
-    .btn-ghost:hover { border-color: rgba(242, 184, 75, .55); color: var(--text); background: rgba(242, 184, 75, .07); }
     .hero-meta {
       list-style: none;
       margin: 26px 0 0;
       padding: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 20px;
+      gap: 10px 22px;
       color: var(--muted);
       font-size: 13.5px;
     }
     .hero-meta li { display: inline-flex; align-items: center; gap: 8px; }
-    .hero-meta li::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--amber);
-      opacity: .85;
-      flex: 0 0 auto;
-    }
+    .hero-meta li svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--amber); }
+    .hero-visual { min-width: 0; position: relative; }
 
-    /* ---------- palco 3D ---------- */
+    /* ---------- Palco 3D ---------- */
     .stage {
       position: relative;
       width: 100%;
-      height: clamp(320px, 38vw, 470px);
-      border-radius: 24px;
+      aspect-ratio: 1 / 1.04;
+      max-height: 600px;
+      border-radius: 28px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, .07);
-      background:
-        radial-gradient(62% 62% at 50% 44%, rgba(242, 184, 75, .16), rgba(242, 184, 75, .03) 48%, transparent 72%),
-        linear-gradient(158deg, #14171f 0%, #0c0d11 100%);
-      box-shadow: 0 34px 80px -34px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .04);
       isolation: isolate;
+      border: 1px solid rgba(255, 255, 255, .09);
+      background:
+        radial-gradient(64% 58% at 42% 52%, rgba(242, 184, 75, .15), rgba(242, 184, 75, .03) 48%, transparent 74%),
+        radial-gradient(44% 44% at 88% 28%, rgba(127, 166, 255, .12), transparent 72%),
+        linear-gradient(158deg, #141821 0%, #0b0d12 100%);
+      box-shadow:
+        0 44px 96px -46px rgba(0, 0, 0, .95),
+        0 0 0 1px rgba(255, 255, 255, .02),
+        inset 0 1px 0 rgba(255, 255, 255, .07);
     }
     .stage::before {
       content: "";
       position: absolute;
       inset: 0;
       z-index: 0;
+      pointer-events: none;
       background-image:
-        linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
-      background-size: 38px 38px;
-      -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 12%, transparent 76%);
-      mask-image: radial-gradient(circle at 50% 45%, #000 12%, transparent 76%);
-      opacity: .8;
+        linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+      background-size: 40px 40px;
+      -webkit-mask-image: radial-gradient(circle at 46% 48%, #000 10%, transparent 72%);
+      mask-image: radial-gradient(circle at 46% 48%, #000 10%, transparent 72%);
+      opacity: .7;
+    }
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(5, 6, 8, .55) 100%);
     }
     .stage canvas {
       position: absolute;
       inset: 0;
+      z-index: 1;
       width: 100%;
       height: 100%;
       display: block;
-      z-index: 1;
       opacity: 0;
-      transition: opacity .9s ease;
+      transition: opacity .8s ease;
       pointer-events: none;
     }
     .stage.webgl-ready canvas { opacity: 1; }
+    .stage.webgl-ready .stage-toggle { display: grid; }
+    .stage.no-webgl canvas { display: none; }
     .stage-fallback {
       position: absolute;
       inset: 0;
       z-index: 0;
       display: grid;
       place-items: center;
-      transition: opacity .6s ease;
+      transition: opacity .55s ease;
     }
     .stage.webgl-ready .stage-fallback { opacity: 0; }
-    .stage-fallback span {
-      width: 42%;
+    .fallback-core {
+      width: 38%;
+      max-width: 210px;
       aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle at 36% 30%, rgba(255, 226, 166, .75), rgba(242, 184, 75, .18) 44%, transparent 68%);
+      display: grid;
+      place-items: center;
+      border-radius: 30%;
+      color: var(--amber-light);
       border: 1px solid rgba(242, 184, 75, .5);
-      box-shadow: 0 0 90px 14px rgba(242, 184, 75, .18), inset 0 0 46px rgba(242, 184, 75, .18);
-      animation: floatOrb 9s ease-in-out infinite;
+      background:
+        radial-gradient(circle at 34% 28%, rgba(255, 226, 166, .28), rgba(242, 184, 75, .06) 44%, rgba(10, 12, 16, .6) 72%);
+      box-shadow: 0 0 90px 14px rgba(242, 184, 75, .14), inset 0 0 46px rgba(242, 184, 75, .12);
+      animation: floatCore 7s ease-in-out infinite;
     }
-    @keyframes floatOrb {
-      0%, 100% { transform: translateY(-4px) rotate(12deg) scaleY(.9); }
-      50% { transform: translateY(6px) rotate(22deg) scaleY(.96); }
+    .fallback-core svg { width: 34%; height: 34%; display: block; filter: drop-shadow(0 0 12px rgba(242, 184, 75, .55)); }
+    @keyframes floatCore {
+      0%, 100% { transform: translateY(-5px) rotate(-2deg); }
+      50% { transform: translateY(6px) rotate(2deg); }
     }
-    .stage-caption {
+    /* O fallback em CSS (sem WebGL/JS) respeita reduced-motion; a cena 3D
+       principal continua animando por padrão e tem botão próprio de pausa. */
+    @media (prefers-reduced-motion: reduce) {
+      .stage:not(.webgl-ready) .fallback-core,
+      .stage:not(.webgl-ready) .live-dot { animation: none; }
+    }
+    .stage-top {
       position: absolute;
-      left: 18px;
-      bottom: 16px;
-      z-index: 2;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 4;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .stage-chip {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 10px;
+      padding: 7px 12px;
       border-radius: 999px;
-      background: rgba(11, 12, 16, .72);
-      border: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(8, 9, 12, .58);
+      border: 1px solid rgba(255, 255, 255, .11);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .11em;
+      text-transform: uppercase;
       color: var(--muted-2);
-      font-size: 12px;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      letter-spacing: .01em;
-      backdrop-filter: blur(6px);
+      white-space: nowrap;
     }
-    .stage-caption .dot {
+    .live-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: var(--amber);
-      box-shadow: 0 0 10px rgba(242, 184, 75, .9);
+      box-shadow: 0 0 0 0 rgba(242, 184, 75, .55);
+      animation: pulseDot 2.2s ease-out infinite;
+      flex: 0 0 auto;
     }
-
-    /* ---------- seções ---------- */
-    .section { padding-top: clamp(30px, 5vw, 52px); padding-bottom: 6px; }
-    .eyebrow {
-      margin: 0 0 8px;
-      color: var(--amber);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .16em;
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(242, 184, 75, .55); }
+      70%, 100% { box-shadow: 0 0 0 7px rgba(242, 184, 75, 0); }
+    }
+    .stage.is-paused .live-dot { animation: none; background: var(--muted); box-shadow: none; }
+    .stage-toggle {
+      pointer-events: auto;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      display: none; /* só aparece quando a cena WebGL está de fato rodando */
+      place-items: center;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .13);
+      background: rgba(8, 9, 12, .58);
+      color: var(--muted-2);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+    }
+    .stage-toggle:hover { color: var(--amber-light); border-color: rgba(242, 184, 75, .5); background: rgba(242, 184, 75, .08); }
+    .stage-toggle svg { width: 15px; height: 15px; display: block; }
+    .stage-toggle .icon-play { display: none; }
+    .stage-toggle.is-paused .icon-pause { display: none; }
+    .stage-toggle.is-paused .icon-play { display: block; }
+    .stage-bottom {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 11px 14px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(8, 9, 12, .64);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      pointer-events: none;
+    }
+    .stage-pipeline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .08em;
       text-transform: uppercase;
     }
-    h2 {
-      margin: 0 0 10px;
-      font-size: clamp(24px, 3.1vw, 34px);
-      line-height: 1.16;
-      letter-spacing: -.025em;
+    .pipe-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      color: var(--muted);
+      transition: color .35s ease, background-color .35s ease, border-color .35s ease;
     }
-    .section-lead { margin: 0; max-width: 62ch; color: var(--muted); font-size: 16px; }
-    .grid {
+    .pipe-node::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .45;
+      transition: background-color .35s ease, box-shadow .35s ease, opacity .35s ease;
+    }
+    .pipe-arrow { width: 12px; height: 12px; color: rgba(255, 255, 255, .28); flex: 0 0 auto; }
+    .stage[data-phase="receiving"] .pipe-node[data-pipe="receiving"],
+    .stage[data-phase="sealing"] .pipe-node[data-pipe="sealing"],
+    .stage[data-phase="sending"] .pipe-node[data-pipe="sending"] {
+      color: var(--amber-light);
+      background: rgba(242, 184, 75, .10);
+      border-color: rgba(242, 184, 75, .32);
+    }
+    .stage[data-phase="receiving"] .pipe-node[data-pipe="receiving"]::before,
+    .stage[data-phase="sealing"] .pipe-node[data-pipe="sealing"]::before,
+    .stage[data-phase="sending"] .pipe-node[data-pipe="sending"]::before {
+      background: var(--amber);
+      opacity: 1;
+      box-shadow: 0 0 8px rgba(242, 184, 75, .9);
+    }
+    .progress-track {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+      overflow: hidden;
+    }
+    .progress-fill {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      transform-origin: left center;
+      transform: scaleX(.18);
+      background: linear-gradient(90deg, #b97f22 0%, var(--amber) 55%, var(--amber-light) 100%);
+      box-shadow: 0 0 12px rgba(242, 184, 75, .5);
+    }
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff3d6;
+      transform: translate(50%, -50%);
+      box-shadow: 0 0 10px rgba(255, 217, 138, .95);
+    }
+    .stage.is-paused .progress-fill { box-shadow: none; }
+
+    /* ---------- Faixa de especificações ---------- */
+    .specs { margin-top: 2px; }
+    .specs-grid {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 26px;
-    }
-    /* 5 cards: 3 na primeira linha (Dump, FXAP, Fix 3D) e 2 mais largos na segunda
-       (Compactação, Upload). */
-    .grid .card { grid-column: span 2; }
-    .grid .card:nth-child(n+4) { grid-column: span 3; }
-    .card {
-      background: linear-gradient(180deg, #171a22 0%, #11131a 100%);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 0;
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px;
-      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .022);
+      overflow: hidden;
     }
+    .spec { padding: 18px 22px; border-left: 1px solid var(--line); min-width: 0; }
+    .spec:first-child { border-left: 0; }
+    .spec dt {
+      margin: 0 0 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .spec dd { margin: 0; color: var(--muted-2); font-size: 14px; line-height: 1.5; }
+
+    /* ---------- Seções ---------- */
+    .section { padding-top: clamp(64px, 8vw, 112px); }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: clamp(18px, 4vw, 56px);
+      align-items: end;
+      margin-bottom: clamp(24px, 3vw, 36px);
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 3.3vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -.032em;
+      font-weight: 700;
+      color: var(--text);
+      text-wrap: balance;
+    }
+    .section-lead {
+      margin: 0;
+      max-width: 56ch;
+      justify-self: end;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.66;
+    }
+
+    /* ---------- Bento de recursos ---------- */
+    .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045), 0 22px 50px -32px rgba(0, 0, 0, .85);
+      overflow: hidden;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(420px 200px at 100% 0%, rgba(242, 184, 75, .08), transparent 70%);
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .card > * { position: relative; z-index: 1; }
     .card:hover {
-      border-color: rgba(242, 184, 75, .45);
-      transform: translateY(-2px);
-      box-shadow: 0 22px 48px -30px rgba(242, 184, 75, .45);
+      transform: translateY(-3px);
+      border-color: rgba(242, 184, 75, .32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 32px 64px -32px rgba(0, 0, 0, .95);
     }
+    .card:hover::after { opacity: 1; }
+    .card-fxap { grid-column: span 7; }
+    .card-fix { grid-column: span 5; }
+    .card-dump, .card-zip, .card-drive { grid-column: span 4; }
+    .card-feature::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(242, 184, 75, .7), transparent);
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .card-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .card-feature .card-tag { color: var(--amber); }
     .card-icon {
       width: 42px;
       height: 42px;
+      flex: 0 0 auto;
       display: grid;
       place-items: center;
       border-radius: 12px;
       background: rgba(242, 184, 75, .09);
       border: 1px solid rgba(242, 184, 75, .22);
-      color: var(--amber-strong);
-      margin-bottom: 14px;
+      color: var(--amber-light);
     }
-    .card-icon svg { width: 21px; height: 21px; display: block; }
-    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--text); }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.62; }
-    .card p strong { color: var(--text); }
-
-    .steps {
-      list-style: none;
-      margin: 26px 0 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      counter-reset: none;
+    .card-icon svg { width: 20px; height: 20px; display: block; }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -.018em;
+      line-height: 1.25;
+      color: var(--text);
     }
-    .steps li {
-      position: relative;
-      padding: 20px 22px 22px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, .018);
-    }
-    .step-num {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 12px;
-      letter-spacing: .12em;
-      color: var(--amber);
-      margin-bottom: 10px;
-    }
-    .steps h3 { margin: 0 0 6px; font-size: 16.5px; }
-    .steps p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
-
-    .privacy-box {
-      margin-top: 30px;
+    .card-feature h3 { font-size: clamp(21px, 2vw, 25px); }
+    .card p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.66; }
+    .card p strong { color: var(--text); font-weight: 600; }
+    .card-art { margin-top: auto; padding-top: 22px; }
+    .card-art svg { display: block; width: 100%; height: auto; }
+    .dash-flow { stroke-dasharray: 5 6; animation: dashFlow 1.8s linear infinite; }
+    @keyframes dashFlow { to { stroke-dashoffset: -22; } }
+    .usage-note {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 26px;
-      flex-wrap: wrap;
-      padding: clamp(22px, 3.4vw, 34px);
-      border-radius: 20px;
-      border: 1px solid rgba(242, 184, 75, .24);
-      background:
-        radial-gradient(520px 220px at 100% 0%, rgba(242, 184, 75, .10), transparent 70%),
-        linear-gradient(180deg, #151820 0%, #101218 100%);
-    }
-    .privacy-box > div { flex: 1 1 460px; min-width: 0; }
-    .privacy-box h2 { margin-bottom: 12px; }
-    .privacy-box p { margin: 0 0 12px; color: var(--muted-2); font-size: 15.5px; line-height: 1.66; max-width: 72ch; }
-    .privacy-box p:last-child { margin-bottom: 0; }
-    .privacy-scope { color: var(--muted); font-size: 14.5px !important; }
-
-    .site-footer { margin-top: clamp(42px, 6vw, 72px); border-top: 1px solid var(--line); background: rgba(8, 9, 12, .45); }
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 24px;
-      flex-wrap: wrap;
-      padding-top: 22px;
-      padding-bottom: 26px;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 18px 0 0;
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: 13px;
+      line-height: 1.55;
     }
-    .footer-inner p { margin: 0; }
+    .usage-note svg { width: 15px; height: 15px; flex: 0 0 auto; margin-top: 2px; color: var(--amber); }
 
-    main { flex: 1 0 auto; }
+    /* ---------- Como funciona ---------- */
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(23, 27, 36, .92), rgba(16, 19, 26, .92));
+      overflow: hidden;
+    }
+    .step::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(242, 184, 75, .55), transparent 72%);
+    }
+    .step-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .step-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: var(--amber);
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(242, 184, 75, .08);
+      border: 1px solid rgba(242, 184, 75, .24);
+    }
+    .step-ghost {
+      font-family: var(--mono);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.04em;
+      color: rgba(255, 255, 255, .07);
+    }
+    .step h3 { margin: 0 0 8px; font-size: 19px; font-weight: 650; letter-spacing: -.015em; }
+    .step p { margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.66; }
+    .step-tag {
+      margin-top: auto;
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, .09);
+      background: rgba(8, 9, 12, .5);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .06em;
+      color: var(--muted-2);
+    }
 
-    @media (max-width: 980px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid .card, .grid .card:nth-child(n+4) { grid-column: span 1; }
-      .grid .card:nth-child(5) { grid-column: span 2; }
+    /* ---------- Privacidade ---------- */
+    .privacy-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+      gap: clamp(24px, 4vw, 52px);
+      align-items: center;
+      padding: clamp(24px, 4vw, 44px);
+      border-radius: 28px;
+      border: 1px solid rgba(91, 214, 160, .22);
+      background:
+        radial-gradient(600px 260px at 100% 0%, rgba(91, 214, 160, .09), transparent 68%),
+        linear-gradient(155deg, #0f1614 0%, #0b0f12 58%, #0b0d12 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 34px 80px -40px rgba(0, 0, 0, .9);
     }
-    @media (max-width: 880px) {
-      .hero { grid-template-columns: 1fr; padding-top: 34px; }
-      .stage { height: clamp(290px, 74vw, 420px); }
-      .hero-meta { gap: 8px 16px; }
+    .privacy-copy { min-width: 0; }
+    .privacy-copy h2 { margin-bottom: 16px; }
+    .privacy-copy p { margin: 0 0 12px; color: var(--muted-2); font-size: 15.5px; line-height: 1.68; max-width: 60ch; }
+    .privacy-copy p:last-of-type { margin-bottom: 22px; }
+    .privacy-points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+    .privacy-points li {
+      display: flex;
+      gap: 13px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, .07);
+      background: rgba(8, 9, 12, .42);
+      min-width: 0;
     }
-    @media (max-width: 620px) {
-      .grid { grid-template-columns: 1fr; }
-      .grid .card:nth-child(5) { grid-column: auto; }
+    .p-check {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--good);
+      background: rgba(91, 214, 160, .10);
+      border: 1px solid rgba(91, 214, 160, .25);
+    }
+    .p-check svg { width: 15px; height: 15px; }
+    .privacy-points strong { display: block; margin-bottom: 2px; font-size: 14.5px; font-weight: 650; color: var(--text); }
+    .privacy-points p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+    .privacy-points a { color: var(--muted-2); text-decoration-color: rgba(255, 255, 255, .25); }
+    .privacy-points a:hover { color: var(--amber-light); }
+
+    /* ---------- CTA final ---------- */
+    .cta-section { padding-top: clamp(64px, 8vw, 104px); padding-bottom: clamp(16px, 2vw, 28px); }
+    .cta-band {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 26px;
+      padding: clamp(26px, 4vw, 46px);
+      border-radius: 28px;
+      border: 1px solid rgba(242, 184, 75, .26);
+      background:
+        radial-gradient(620px 280px at 88% 0%, rgba(242, 184, 75, .20), transparent 70%),
+        linear-gradient(160deg, #17140e 0%, #0e0f13 62%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 36px 80px -42px rgba(0, 0, 0, .95);
+    }
+    .cta-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      -webkit-mask-image: radial-gradient(ellipse 72% 100% at 100% 50%, #000, transparent 76%);
+      mask-image: radial-gradient(ellipse 72% 100% at 100% 50%, #000, transparent 76%);
+    }
+    .cta-band > * { position: relative; z-index: 1; }
+    .cta-band > div:first-child { flex: 1 1 480px; min-width: 0; }
+    .cta-band h2 { margin-bottom: 10px; }
+    .cta-band .section-lead { justify-self: start; max-width: 52ch; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ---------- Rodapé ---------- */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      margin-top: clamp(56px, 8vw, 104px);
+      border-top: 1px solid var(--line);
+      background: rgba(5, 6, 8, .72);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, .7fr) minmax(0, .9fr);
+      gap: clamp(24px, 4vw, 56px);
+      padding-top: clamp(36px, 5vw, 56px);
+      padding-bottom: 32px;
+    }
+    .footer-brand .brand { margin-bottom: 14px; }
+    .footer-brand p { margin: 0; max-width: 42ch; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .footer-col h4 {
+      margin: 0 0 14px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .footer-col a { display: block; width: fit-content; margin-bottom: 9px; color: var(--muted-2); font-size: 14px; text-decoration: none; }
+    .footer-col a:hover { color: var(--amber-light); }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+      padding-top: 20px;
+      padding-bottom: 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    .footer-bottom p { margin: 0; max-width: 78ch; }
+
+    /* ---------- Responsivo ---------- */
+    @media (max-width: 1000px) {
+      .card-fxap, .card-fix { grid-column: span 6; }
+      .card-dump, .card-zip { grid-column: span 6; }
+      .card-drive { grid-column: span 12; }
+    }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; padding-top: 36px; }
+      .hero-copy { max-width: 680px; }
+      .stage { aspect-ratio: 1.28 / 1; max-height: 560px; }
+      .section-head { grid-template-columns: 1fr; align-items: start; gap: 12px; }
+      .section-lead { justify-self: start; }
+      .steps { grid-template-columns: 1fr; }
+      .privacy-panel { grid-template-columns: 1fr; }
+      .specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spec:nth-child(3) { border-left: 0; }
+      .spec:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 720px) {
+      .site-nav a[href^="#"] { display: none; }
+      .header-inner { min-height: 62px; }
+      h1 { font-size: clamp(34px, 9.2vw, 46px); }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .card-fxap, .card-fix, .card-dump, .card-zip, .card-drive { grid-column: span 12; }
+      .cta-actions { width: 100%; }
+      .cta-actions .btn { flex: 1 1 100%; }
+      .footer-grid { grid-template-columns: 1fr; gap: 26px; }
+      .stage { aspect-ratio: 1.2 / 1; }
+      .stage-top { top: 12px; left: 12px; right: 12px; }
+      .stage-bottom { left: 12px; right: 12px; bottom: 12px; padding: 10px 12px 11px; }
+      .stage-pipeline { font-size: 9.5px; gap: 4px; }
+      .pipe-node { padding: 3px 6px; }
     }
     @media (max-width: 560px) {
-      .site-header { padding-top: 16px; }
-      .site-nav { gap: 14px; }
-      .site-nav a[href^="#"] { display: none; }
-      .hero-actions .btn { flex: 1 1 auto; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .specs-grid { grid-template-columns: 1fr; }
+      .spec { border-left: 0; }
+      .spec:nth-child(n+2) { border-top: 1px solid var(--line); }
+      .card, .step { padding: 20px; }
+      .hero .eyebrow { font-size: 9.5px; letter-spacing: .1em; padding: 6px 11px 6px 9px; }
+      .stage { aspect-ratio: 1.08 / 1; }
+      .brand { font-size: 16px; }
+      .brand-mark { width: 31px; height: 31px; border-radius: 9px; }
+      .site-nav .nav-pill { padding: 7px 11px; font-size: 12px; }
+      .stage-chip { font-size: 9px; letter-spacing: .08em; padding: 6px 10px; }
+      .stage-toggle { width: 34px; height: 34px; border-radius: 10px; }
+      .stage-bottom { padding: 9px 10px 10px; gap: 7px; }
+      .pipe-arrow { display: none; }
+      .stage-pipeline { justify-content: space-between; }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
   <header class="site-header">
-    <a class="brand" href="./" aria-label="The Dumper — início">
-      <span class="brand-mark" aria-hidden="true"></span>
-      The Dumper
-    </a>
-    <nav class="site-nav" aria-label="Navegação principal">
-      <a href="#recursos">Recursos</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="privacidade.html">Privacidade</a>
-    </nav>
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="The Dumper — início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" focusable="false"><path d="M16 4.5v15.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9.4 13.2 16 19.8l6.6-6.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 26h19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </span>
+        <span>The Dumper</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a class="nav-pill" href="privacidade.html">Política de Privacidade</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="conteudo">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="badge">Aplicativo local para Windows</span>
-        <h1 id="hero-title">The Dumper</h1>
-        <p class="lead"><strong>The Dumper</strong> é uma ferramenta local para Windows que baixa, valida e compacta os recursos do seu próprio servidor FiveM em um arquivo <code>.zip</code>. Opcionalmente, o próprio usuário pode enviar esse arquivo para o <strong>Google Drive da conta dele</strong> com um clique.</p>
+        <p class="eyebrow">Aplicativo local para Windows</p>
+        <h1 id="hero-title">Do servidor FiveM ao seu Drive. <span class="h1-accent">Sob o seu controle.</span></h1>
+        <p class="lead">Baixe os recursos do seu próprio servidor, quebre a proteção <strong>FXAP</strong>, recupere modelos 3D afetados e compacte tudo em um <code>.zip</code> — o envio ao seu Google Drive é <strong>opcional</strong> e só acontece quando você clica.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#recursos">Conhecer os recursos</a>
+          <a class="btn btn-primary" href="#como-funciona">
+            Ver como funciona
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+          </a>
           <a class="btn btn-ghost" href="privacidade.html">Política de Privacidade</a>
         </div>
         <ul class="hero-meta" aria-label="Destaques">
-          <li>Roda 100% no seu computador</li>
-          <li>Sem servidores ou telemetria do desenvolvedor</li>
-          <li>Escopo mínimo <code>drive.file</code> no Google Drive</li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            Roda 100% no seu computador
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            Sem servidores ou telemetria do desenvolvedor
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            Escopo mínimo <code>drive.file</code> no Google Drive
+          </li>
         </ul>
       </div>
 
-      <div class="stage" id="hero3d" aria-hidden="true">
-        <div class="stage-fallback"><span></span></div>
-        <canvas id="hero-canvas"></canvas>
-        <div class="stage-caption"><span class="dot"></span>dump → .zip → seu Google Drive</div>
+      <div class="hero-visual">
+        <div class="stage" id="hero3d" data-phase="receiving">
+          <div class="stage-fallback" aria-hidden="true">
+            <div class="fallback-core">
+              <svg viewBox="0 0 32 32" fill="none" focusable="false"><path d="M16 5v15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="m9.5 13.5 6.5 6.5 6.5-6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 26h20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+          <div class="stage-top">
+            <span class="stage-chip" aria-hidden="true"><span class="live-dot"></span>fluxo de download</span>
+            <button class="stage-toggle" type="button" aria-pressed="false" aria-label="Pausar animação 3D" aria-describedby="scene-desc">
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2Z"/></svg>
+            </button>
+          </div>
+
+          <div class="stage-bottom" aria-hidden="true">
+            <div class="stage-pipeline">
+              <span class="pipe-node" data-pipe="receiving">servidor</span>
+              <svg class="pipe-arrow" viewBox="0 0 12 12" fill="none"><path d="M2 6h7M6.5 3 9.5 6l-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="pipe-node" data-pipe="sealing">.zip</span>
+              <svg class="pipe-arrow" viewBox="0 0 12 12" fill="none"><path d="M2 6h7M6.5 3 9.5 6l-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="pipe-node" data-pipe="sending">seu Drive</span>
+            </div>
+            <div class="progress-track"><span class="progress-fill"></span></div>
+          </div>
+        </div>
+        <p class="sr-only" id="scene-desc">Animação 3D decorativa: cartões de arquivo descem em direção a um núcleo hexagonal, um anel de progresso é preenchido e um pacote .zip parte para um portal azul que representa o Google Drive.</p>
       </div>
+    </section>
+
+    <section class="specs wrap" aria-label="Resumo técnico">
+      <dl class="specs-grid">
+        <div class="spec">
+          <dt>100% Rust</dt>
+          <dd>Núcleo nativo para Windows, sem Node.js nem runtime extra.</dd>
+        </div>
+        <div class="spec">
+          <dt>Local</dt>
+          <dd>Dump, logs e tokens ficam no seu computador.</dd>
+        </div>
+        <div class="spec">
+          <dt>FXAP + Fix 3D</dt>
+          <dd>Decifração de recursos e reparo de modelos RAGE.</dd>
+        </div>
+        <div class="spec">
+          <dt>drive.file</dt>
+          <dd>Acesso mínimo ao Drive, só quando você autoriza.</dd>
+        </div>
+      </dl>
     </section>
 
     <section id="recursos" class="section wrap" aria-labelledby="recursos-title">
-      <p class="eyebrow">O que ele faz</p>
-      <h2 id="recursos-title">Feito para o dump do seu servidor FiveM</h2>
-      <p class="section-lead">Da coleta dos arquivos ao backup no seu próprio Google Drive, tudo roda localmente e sob o seu controle.</p>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">O que ele faz</p>
+          <h2 id="recursos-title">Engenharia de dump, do início ao arquivo final.</h2>
+        </div>
+        <p class="section-lead">Cinco capacidades que trabalham juntas: baixar, decifrar, recuperar, compactar e — se você quiser — enviar para o seu próprio Google Drive.</p>
+      </div>
 
-      <div class="grid">
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
-          </div>
-          <h3>Dump local</h3>
-          <p>Baixa os recursos do servidor informado, retoma downloads interrompidos e valida a integridade dos arquivos na sua pasta de saída.</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      <div class="bento">
+        <article class="card card-feature card-fxap">
+          <div class="card-top">
+            <span class="card-tag">Escrow · FXAP</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </span>
           </div>
           <h3>Quebra de FXAP</h3>
-          <p>Decifra recursos protegidos por <strong>FXAP (Escrow)</strong> — as camadas externa e interna, incluindo scripts Lua — com ChaCha20/HMAC-SHA256, e remove o marcador <code>.fxap</code> quando todos os arquivos do recurso são decifrados.</p>
+          <p>Decifra recursos protegidos por <strong>FXAP/Escrow</strong> em duas camadas ChaCha20 com as chaves da sua sessão, incluindo o bytecode dos scripts Lua. O marcador <code>.fxap</code> é removido do recurso quando nenhum arquivo falha.</p>
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 450 108" focusable="false">
+              <defs>
+                <linearGradient id="fxapGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f2b84b"/>
+                </linearGradient>
+                <linearGradient id="fxapPanel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#171c26"/><stop offset="1" stop-color="#0d1016"/>
+                </linearGradient>
+              </defs>
+              <rect x="0.5" y="12.5" width="150" height="82" rx="14" fill="url(#fxapPanel)" stroke="rgba(255,255,255,0.12)"/>
+              <rect x="16" y="26" width="22" height="17" rx="4" fill="none" stroke="url(#fxapGold)" stroke-width="2"/>
+              <path d="M20 26v-4a7 7 0 0 1 14 0v4" fill="none" stroke="url(#fxapGold)" stroke-width="2"/>
+              <circle cx="27" cy="34" r="2.2" fill="#ffd98a"/>
+              <text x="48" y="39" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="1.4" fill="#f4f5f7">FXAP</text>
+              <text x="16" y="66" font-family="ui-monospace, Consolas, monospace" font-size="10" letter-spacing="0.9" fill="#9aa3b2">CAMADA EXTERNA</text>
+              <text x="16" y="81" font-family="ui-monospace, Consolas, monospace" font-size="9.5" letter-spacing="0.5" fill="#9aa3b2">INTERNA · CHACHA20</text>
+              <path d="M160 54h62" fill="none" stroke="rgba(242,184,75,0.55)" stroke-width="1.6" stroke-dasharray="4 5"/>
+              <path d="m216 48 7 6-7 6" fill="none" stroke="#f2b84b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cy="54" r="3" fill="#ffd98a">
+                <animate attributeName="cx" values="162;218;162" dur="3.2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur="3.2s" repeatCount="indefinite"/>
+              </circle>
+              <rect x="232.5" y="6.5" width="217" height="94" rx="14" fill="url(#fxapPanel)" stroke="rgba(242,184,75,0.30)"/>
+              <rect x="250" y="24" width="62" height="6" rx="3" fill="#f2b84b"/>
+              <rect x="322" y="24" width="46" height="6" rx="3" fill="#7fa6ff" opacity="0.8"/>
+              <rect x="250" y="40" width="100" height="6" rx="3" fill="#3a4150"/>
+              <rect x="360" y="40" width="38" height="6" rx="3" fill="#f2b84b" opacity="0.75"/>
+              <rect x="250" y="56" width="56" height="6" rx="3" fill="#3a4150"/>
+              <rect x="316" y="56" width="82" height="6" rx="3" fill="#7fa6ff" opacity="0.55"/>
+              <text x="250" y="89" font-family="ui-monospace, Consolas, monospace" font-size="10" letter-spacing="1.2" fill="#ffd98a">BYTECODE LUA DECIFRADO</text>
+            </svg>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5"/><path d="M12 12v9"/></svg>
+        <article class="card card-feature card-fix">
+          <div class="card-top">
+            <span class="card-tag">RAGE · .ydr .ydd .yft</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5"/><path d="M12 12v9"/></svg>
+            </span>
           </div>
           <h3>Fix 3D</h3>
-          <p>Corrige buffers de vértices de modelos 3D do RAGE (<code>.ydr</code>, <code>.ydd</code> e <code>.yft</code>) afetados pelo escrow/FXAP, restaurando as posições e normais da geometria.</p>
+          <p>Recupera, por heurística, buffers de vértices de modelos 3D do RAGE afetados pelo escrow/FXAP. Testa candidatos de decifração e só grava quando a revalidação melhora posições e normais.</p>
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 340 116" focusable="false">
+              <defs>
+                <linearGradient id="fixGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f2b84b"/>
+                </linearGradient>
+              </defs>
+              <text x="4" y="18" font-family="ui-monospace, Consolas, monospace" font-size="9.5" letter-spacing="1.3" fill="#9aa3b2">MALHA DE VÉRTICES</text>
+              <rect x="258" y="4" width="78" height="22" rx="8" fill="rgba(242,184,75,0.10)" stroke="rgba(242,184,75,0.32)"/>
+              <text x="297" y="18.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#ffd98a">FIX 3D</text>
+              <path d="M78 34 118 26 160 24 202 28 242 36M58 52 104 46 154 44 204 48 250 56M38 76 88 70 148 68 208 72 262 80M22 104 74 98 144 96 214 100 278 108M78 34 58 52 38 76 22 104M118 26 104 46 88 70 74 98M160 24 154 44 148 68 144 96M202 28 204 48 208 72 214 100M242 36 250 56 262 80 278 108" fill="none" stroke="rgba(255,255,255,0.17)" stroke-width="1.2" stroke-linecap="round"/>
+              <path class="dash-flow" d="M58 52 38 76M118 26 104 46M78 34 58 52" fill="none" stroke="rgba(127,166,255,0.6)" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M160 24 154 44 148 68 144 96M148 68 208 72 214 100M154 44 204 48 208 72M202 28 204 48" fill="none" stroke="url(#fixGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="#1a1f29" stroke="rgba(255,255,255,0.38)" stroke-width="1.2">
+                <circle cx="78" cy="34" r="2.4"/><circle cx="118" cy="26" r="2.4"/><circle cx="58" cy="52" r="2.4"/><circle cx="104" cy="46" r="2.4"/><circle cx="38" cy="76" r="2.4"/><circle cx="88" cy="70" r="2.4"/><circle cx="22" cy="104" r="2.4"/><circle cx="74" cy="98" r="2.4"/>
+              </g>
+              <g fill="#ffd98a">
+                <circle cx="160" cy="24" r="3"/><circle cx="154" cy="44" r="3"/><circle cx="148" cy="68" r="3.4"/><circle cx="144" cy="96" r="3"/><circle cx="202" cy="28" r="3"/><circle cx="204" cy="48" r="3"/><circle cx="208" cy="72" r="3.4"/><circle cx="214" cy="100" r="3"/><circle cx="242" cy="36" r="2.8"/><circle cx="250" cy="56" r="2.8"/><circle cx="262" cy="80" r="2.8"/><circle cx="278" cy="108" r="2.8"/>
+              </g>
+              <circle cx="148" cy="68" r="9" fill="rgba(255,217,138,0.16)"/>
+            </svg>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>
+        <article class="card card-dump">
+          <div class="card-top">
+            <span class="card-tag">Download</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 19h16"/></svg>
+            </span>
           </div>
-          <h3>Compactação rápida</h3>
-          <p>Gera um <code>.zip</code> do dump mais recente e mostra o progresso no painel.</p>
+          <h3>Dump que retoma de onde parou</h3>
+          <p>Baixa os recursos do servidor informado e retoma dumps interrompidos, pulando arquivos já baixados. O SHA-256 é conferido quando o servidor informa o hash.</p>
         </article>
 
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 17 8.5a4 4 0 0 1 .5 7.95"/><path d="M12 12v8"/><path d="m9 15 3-3 3 3"/></svg>
+        <article class="card card-zip">
+          <div class="card-top">
+            <span class="card-tag">Zip</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M10 5v3m4-3v3m-4 3v3m4-3v3"/></svg>
+            </span>
           </div>
-          <h3>Upload para o seu Drive</h3>
-          <p>Quando você clica em <strong>Upload Google Drive</strong>, o app envia o <code>.zip</code> para a sua própria conta Google usando o escopo mínimo <code>drive.file</code>.</p>
+          <h3>Um .zip, com progresso visível</h3>
+          <p>Compacta o dump mais recente em um <code>.zip</code> com progresso no painel. Arquivos já comprimidos — RPF, YTD, YFT e mídia — entram sem recompressão.</p>
+        </article>
+
+        <article class="card card-drive">
+          <div class="card-top">
+            <span class="card-tag">Drive · opcional</span>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 17 8.5a4 4 0 0 1 .5 7.95"/><path d="M12 12v8"/><path d="m9 15 3-3 3 3"/></svg>
+            </span>
+          </div>
+          <h3>Upload só quando você manda</h3>
+          <p>Envia o <code>.zip</code> para a pasta <code>The Dumper</code> na sua própria conta Google, com OAuth e o escopo mínimo <code>drive.file</code>. Só acontece depois que você autoriza.</p>
         </article>
       </div>
+
+      <p class="usage-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2.2 2.2L15 10.4"/></svg>
+        <span>Ferramenta destinada a recursos do seu próprio servidor ou para os quais você tenha autorização.</span>
+      </p>
     </section>
 
     <section id="como-funciona" class="section wrap" aria-labelledby="como-title">
-      <p class="eyebrow">Como funciona</p>
-      <h2 id="como-title">Três passos, do servidor ao arquivo</h2>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Como funciona</p>
+          <h2 id="como-title">Três etapas. Nenhum servidor intermediário.</h2>
+        </div>
+        <p class="section-lead">Do login no seu servidor ao arquivo guardado: tudo roda no seu Windows, com log e progresso visíveis no painel.</p>
+      </div>
+
       <ol class="steps">
-        <li>
-          <span class="step-num">01</span>
-          <h3>Baixe o dump</h3>
-          <p>Informe o servidor e os recursos. O The Dumper baixa os arquivos e retoma o que tiver sido interrompido.</p>
+        <li class="step">
+          <div class="step-head">
+            <span class="step-num">Etapa 01</span>
+            <span class="step-ghost" aria-hidden="true">01</span>
+          </div>
+          <h3>Conecte e baixe</h3>
+          <p>Informe o servidor e os recursos — ou use o <strong>Auto Connect</strong> com o FiveM aberto. O dump baixa os arquivos com retomada e novas tentativas automáticas.</p>
+          <span class="step-tag">servidor → Saida/</span>
         </li>
-        <li>
-          <span class="step-num">02</span>
-          <h3>Compacte em .zip</h3>
-          <p>O dump mais recente vira um único arquivo <code>.zip</code>, com o progresso visível no painel.</p>
+        <li class="step">
+          <div class="step-head">
+            <span class="step-num">Etapa 02</span>
+            <span class="step-ghost" aria-hidden="true">02</span>
+          </div>
+          <h3>Decifre e corrija</h3>
+          <p>Recursos protegidos por FXAP são decifrados e os modelos 3D afetados passam pelo Fix 3D. O log do painel mostra cada etapa.</p>
+          <span class="step-tag">FXAP + Fix 3D</span>
         </li>
-        <li>
-          <span class="step-num">03</span>
-          <h3>Guarde no seu Drive (opcional)</h3>
-          <p>Com a sua conta Google autorizada, o <code>.zip</code> é enviado para a pasta do The Dumper no seu Google Drive.</p>
+        <li class="step">
+          <div class="step-head">
+            <span class="step-num">Etapa 03</span>
+            <span class="step-ghost" aria-hidden="true">03</span>
+          </div>
+          <h3>Compacte e guarde</h3>
+          <p>O dump vira um <code>.zip</code> com progresso visível. Opcionalmente, envie para o seu Google Drive com um clique.</p>
+          <span class="step-tag">.zip → seu Google Drive</span>
         </li>
       </ol>
     </section>
 
-    <section class="section wrap" aria-labelledby="privacidade-title">
-      <div class="privacy-box">
-        <div>
-          <p class="eyebrow">Privacidade</p>
-          <h2 id="privacidade-title">Seus dados ficam com você</h2>
-          <p>O The Dumper roda no seu computador. O token de acesso ao Google Drive fica salvo apenas no seu perfil do Windows, e os arquivos enviados vão exclusivamente para o seu próprio Google Drive. O aplicativo não envia seus dados para servidores do desenvolvedor e não acessa arquivos do Drive que não tenham sido criados por ele.</p>
-          <p class="privacy-scope">O acesso ao Google Drive é opcional, só acontece depois que você autoriza e usa o escopo mínimo <code>drive.file</code> — o app só vê e cria os arquivos e pastas que ele próprio criou.</p>
+    <section id="privacidade" class="section wrap" aria-labelledby="privacidade-title">
+      <div class="privacy-panel">
+        <div class="privacy-copy">
+          <p class="eyebrow eyebrow-green">Privacidade</p>
+          <h2 id="privacidade-title">Seus arquivos, suas regras.</h2>
+          <p>O The Dumper roda no seu computador. O token de acesso ao Google Drive fica salvo apenas no seu perfil do Windows, e os arquivos vão exclusivamente para o seu próprio Google Drive.</p>
+          <p>O app não envia dados para servidores do desenvolvedor, não tem telemetria e não acessa arquivos do Drive que não tenham sido criados por ele.</p>
+          <a class="btn btn-ghost" href="privacidade.html">
+            Ler a Política de Privacidade
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
         </div>
-        <a class="btn btn-ghost" href="privacidade.html">Ler a Política de Privacidade</a>
+        <ul class="privacy-points">
+          <li>
+            <span class="p-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </span>
+            <div>
+              <strong>Escopo mínimo</strong>
+              <p><code>drive.file</code> — o app só vê e cria os arquivos e pastas que ele próprio criou. Nada de ler o resto do seu Drive.</p>
+            </div>
+          </li>
+          <li>
+            <span class="p-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </span>
+            <div>
+              <strong>Sem backend</strong>
+              <p>Nenhum servidor do desenvolvedor recebe o seu dump, token ou logs. Não há telemetria nem anúncios.</p>
+            </div>
+          </li>
+          <li>
+            <span class="p-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </span>
+            <div>
+              <strong>Controle total</strong>
+              <p>Revogue o acesso quando quiser em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a> ou apague os arquivos locais.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta-section wrap" aria-labelledby="cta-title">
+      <div class="cta-band">
+        <div>
+          <p class="eyebrow">The Dumper</p>
+          <h2 id="cta-title">Seu dump, organizado e no seu controle.</h2>
+          <p class="section-lead">Aplicativo local para Windows. Sem cadastro no desenvolvedor e sem servidores intermediários.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#recursos">
+            Ver recursos
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="privacidade.html">Política de Privacidade</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>The Dumper — aplicativo local de dump para servidores FiveM. Contato: <a href="mailto:netstoctv@gmail.com">netstoctv@gmail.com</a></p>
-      <p><a href="privacidade.html">Política de Privacidade</a></p>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="The Dumper — início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" focusable="false"><path d="M16 4.5v15.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9.4 13.2 16 19.8l6.6-6.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 26h19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+          </span>
+          <span>The Dumper</span>
+        </a>
+        <p>Aplicativo local para dump e backup de recursos do seu próprio servidor FiveM. Escrito em Rust para Windows.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produto</h4>
+        <a href="#recursos">Recursos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#privacidade">Privacidade</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal e contato</h4>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="mailto:netstoctv@gmail.com">netstoctv@gmail.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 The Dumper. Ferramenta para uso em recursos próprios ou autorizados. Não afiliada à Cfx.re, Rockstar Games ou Take-Two Interactive.</p>
+      <p>Google Drive é um serviço do Google LLC.</p>
     </div>
   </footer>
 
-  <!-- Bundle único (app + three.js) em script clássico: funciona em HTTP(S),
+  <!-- Bundle único (cena 3D + three.js) em script clássico: funciona em HTTP(S),
        no GitHub Pages e também abrindo o arquivo localmente (file://). -->
   <script defer src="./app.bundle.js"></script>
+
 </body>
 </html>

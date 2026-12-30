@@ -4,78 +4,330 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Política de Privacidade — The Dumper</title>
+  <meta name="description" content="Política de Privacidade do The Dumper: aplicativo local para Windows que usa o escopo drive.file do Google Drive somente para enviar o .zip criado pelo próprio usuário.">
+  <meta name="theme-color" content="#08090c">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://telin0007.github.io/thedumper/privacidade.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="The Dumper">
+  <meta property="og:title" content="Política de Privacidade — The Dumper">
+  <meta property="og:description" content="Como o The Dumper trata dados e usa o escopo drive.file do Google Drive.">
+  <meta property="og:url" content="https://telin0007.github.io/thedumper/privacidade.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230b0c10'/%3E%3Cpath d='M32 13v25M21 29l11 11 11-11M17 51h30' fill='none' stroke='%23f2b84b' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
-    :root { color-scheme: dark; --bg:#0e0f12; --card:#17191f; --line:#2a2d36; --text:#f2f3f5; --muted:#a6abb8; --amber:#f2b84b; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
-    main { max-width:860px; margin:0 auto; padding:48px 22px 72px; }
-    h1 { font-size:clamp(30px,5vw,44px); line-height:1.15; margin:0 0 8px; letter-spacing:-.02em; }
-    h2 { font-size:21px; margin:34px 0 10px; }
-    p, li { color:var(--muted); font-size:16px; }
-    strong { color:var(--text); }
-    a { color:var(--amber); }
-    .updated { font-size:14px; color:var(--muted); margin-bottom:26px; }
-    .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:18px 0; }
-    .box p:first-child { margin-top:0; }
-    .box p:last-child { margin-bottom:0; }
-    footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+    :root {
+      color-scheme: dark;
+      --bg: #08090c;
+      --surface: #10131a;
+      --surface-2: #171b24;
+      --line: rgba(255, 255, 255, .08);
+      --line-strong: rgba(255, 255, 255, .14);
+      --text: #f4f5f7;
+      --muted: #9aa3b2;
+      --muted-2: #c3c9d4;
+      --amber: #f2b84b;
+      --amber-light: #ffd98a;
+      --good: #5bd6a0;
+      --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --container: 1080px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.72;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 82% -8%, rgba(242, 184, 75, .11), transparent 62%),
+        radial-gradient(760px 500px at -8% 30%, rgba(127, 166, 255, .07), transparent 62%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .026) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .026) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 50% at 50% 0%, #000 25%, transparent 78%);
+      mask-image: radial-gradient(ellipse 85% 50% at 50% 0%, #000 25%, transparent 78%);
+    }
+    a { color: var(--amber); text-decoration-color: rgba(242, 184, 75, .45); text-underline-offset: 3px; overflow-wrap: anywhere; }
+    a:hover { color: var(--amber-light); }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+    h1, h2, p { margin-top: 0; }
+    strong { color: var(--text); font-weight: 600; }
+    code {
+      font-family: var(--mono);
+      font-size: .86em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(242, 184, 75, .10);
+      border: 1px solid rgba(242, 184, 75, .16);
+      color: var(--amber-light);
+      overflow-wrap: anywhere;
+    }
+    .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: clamp(20px, 4vw, 32px); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .skip-link { position: absolute; left: 16px; top: -64px; z-index: 200; padding: 10px 16px; border-radius: 10px; background: var(--amber); color: #1a1204; font-weight: 700; font-size: 14px; text-decoration: none; transition: top .18s ease; }
+    .skip-link:focus { top: 12px; color: #1a1204; }
+
+    /* ---------- Cabeçalho (igual ao da home) ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(8, 9, 12, .72);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; max-width: 1160px; min-height: 68px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 17.5px; letter-spacing: -.02em; flex: 0 0 auto; }
+    .brand:hover { color: var(--text); }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: var(--amber-light);
+      background: linear-gradient(145deg, rgba(242, 184, 75, .22), rgba(242, 184, 75, .05));
+      border: 1px solid rgba(242, 184, 75, .42);
+      box-shadow: 0 0 24px rgba(242, 184, 75, .18), inset 0 1px 0 rgba(255, 255, 255, .12);
+    }
+    .brand-mark svg { width: 19px; height: 19px; display: block; }
+    .site-nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 26px); }
+    .site-nav a { color: var(--muted-2); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; transition: color .18s ease; }
+    .site-nav a:hover { color: var(--amber-light); }
+    .site-nav .nav-pill { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, .03); color: var(--text); font-size: 13px; font-weight: 600; }
+    .site-nav .nav-pill:hover { border-color: rgba(242, 184, 75, .55); color: var(--amber-light); background: rgba(242, 184, 75, .07); }
+
+    main { position: relative; z-index: 1; flex: 1 0 auto; }
+    .legal-wrap { padding-top: clamp(40px, 6vw, 68px); padding-bottom: clamp(56px, 8vw, 96px); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; margin: 0 0 16px;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--amber);
+    }
+    .eyebrow::before { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .65; }
+    .legal-hero { max-width: 800px; padding-bottom: clamp(26px, 4vw, 40px); border-bottom: 1px solid var(--line); margin-bottom: clamp(28px, 4vw, 44px); }
+    h1 { font-size: clamp(34px, 4.8vw, 54px); line-height: 1.04; letter-spacing: -.038em; font-weight: 700; margin: 0 0 12px; text-wrap: balance; }
+    .legal-meta { margin: 0 0 22px; font-family: var(--mono); font-size: 12px; letter-spacing: .05em; color: var(--muted); }
+    .legal-intro { margin: 0 0 22px; max-width: 72ch; color: var(--muted-2); font-size: 17px; line-height: 1.72; }
+    .legal-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .legal-badges li {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .03);
+      font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2);
+    }
+    .legal-badges li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--good); }
+
+    .legal-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(26px, 5vw, 64px); align-items: start; }
+    .legal-toc { position: sticky; top: 96px; }
+    .legal-toc h2 { margin: 0 0 12px; font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .legal-toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); }
+    .legal-toc a { display: flex; gap: 9px; padding: 6px 0 6px 14px; color: var(--muted); text-decoration: none; font-size: 13.5px; line-height: 1.45; border-left: 2px solid transparent; margin-left: -1.5px; transition: color .18s ease, border-color .18s ease; }
+    .legal-toc a:hover { color: var(--amber-light); border-left-color: var(--amber); }
+    .legal-toc a span { flex: 0 0 auto; font-family: var(--mono); font-size: 10.5px; color: var(--amber); padding-top: 3px; white-space: nowrap; }
+
+    .legal-body { min-width: 0; max-width: 760px; }
+    .legal-body section { padding-bottom: clamp(26px, 3.4vw, 36px); margin-bottom: clamp(26px, 3.4vw, 36px); border-bottom: 1px solid var(--line); scroll-margin-top: 92px; }
+    .legal-body section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .legal-body h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.25; letter-spacing: -.02em; font-weight: 650; color: var(--text); }
+    .legal-body h2 .sec-num { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--amber); flex: 0 0 auto; }
+    .legal-body p { margin: 0 0 14px; color: var(--muted-2); }
+    .legal-body p:last-child { margin-bottom: 0; }
+    .legal-body ul { margin: 0 0 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .legal-body ul li { position: relative; padding-left: 20px; color: var(--muted-2); }
+    .legal-body ul li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); opacity: .8; }
+    .legal-body ul li:last-child { margin-bottom: 0; }
+
+    .scope-card {
+      display: flex; gap: 16px; align-items: flex-start; margin: 18px 0; padding: 18px 20px;
+      border-radius: 18px; border: 1px solid rgba(242, 184, 75, .28);
+      background: radial-gradient(420px 180px at 100% 0%, rgba(242, 184, 75, .1), transparent 70%), linear-gradient(160deg, #171a22 0%, #10131a 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+    }
+    .scope-icon { width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 12px; color: var(--amber-light); background: rgba(242, 184, 75, .1); border: 1px solid rgba(242, 184, 75, .25); }
+    .scope-icon svg { width: 19px; height: 19px; }
+    .scope-body { min-width: 0; }
+    .scope-label { margin: 0 0 4px !important; font-family: var(--mono); font-size: 10.5px !important; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--amber) !important; }
+    .scope-body code { display: inline-block; margin-bottom: 8px; white-space: normal; word-break: break-word; }
+    .scope-body p { margin: 0; font-size: 15px; }
+
+    /* ---------- Rodapé ---------- */
+    .site-footer { position: relative; z-index: 1; border-top: 1px solid var(--line); background: rgba(5, 6, 8, .72); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; padding-top: 22px; padding-bottom: 22px; color: var(--muted); font-size: 13.5px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .footer-links a { color: var(--muted-2); text-decoration: none; font-size: 13.5px; }
+    .footer-links a:hover { color: var(--amber-light); }
+    .footer-bottom { padding-top: 18px; padding-bottom: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+    .footer-bottom p { margin: 0; max-width: 86ch; }
+
+    @media (max-width: 900px) {
+      .legal-layout { grid-template-columns: 1fr; gap: 28px; }
+      .legal-toc { position: static; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, .02); }
+      .legal-toc ol { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; border-left: 0; }
+      .legal-toc a { padding-left: 0; border-left: 0; }
+      .legal-body { max-width: none; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .site-nav a[href="index.html"] { display: none; }
+      .header-inner { min-height: 62px; }
+      .brand { font-size: 16px; }
+      .brand-mark { width: 31px; height: 31px; border-radius: 9px; }
+      .site-nav .nav-pill { padding: 7px 11px; font-size: 12px; }
+      .legal-toc ol { grid-template-columns: 1fr; }
+      .scope-card { padding: 16px; gap: 12px; }
+      .scope-icon { width: 34px; height: 34px; border-radius: 10px; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Política de Privacidade — The Dumper</h1>
-    <p class="updated">Última atualização: 29 de dezembro de 2026</p>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <p>Esta Política de Privacidade descreve como o aplicativo <strong>The Dumper</strong> ("aplicativo", "nós") trata as informações do usuário, incluindo os dados acessados por meio das APIs do Google. O The Dumper é um aplicativo local para Windows que baixa, compacta e, quando o usuário solicita, envia um arquivo <code>.zip</code> para o Google Drive do próprio usuário.</p>
-
-    <h2>1. Dados acessados no Google Drive</h2>
-    <p>O The Dumper só acessa o Google Drive depois que o usuário clica em <strong>Upload Google Drive</strong> e autoriza o acesso na tela de consentimento do Google. O aplicativo utiliza exclusivamente o escopo:</p>
-    <div class="box">
-      <p><code>https://www.googleapis.com/auth/drive.file</code><br>
-      <strong>Ver, criar e editar somente os arquivos e pastas específicos que o The Dumper cria ou abre no Google Drive.</strong></p>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="The Dumper — página inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" focusable="false"><path d="M16 4.5v15.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9.4 13.2 16 19.8l6.6-6.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 26h19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </span>
+        <span>The Dumper</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a class="nav-pill" href="index.html">Voltar ao site</a>
+      </nav>
     </div>
-    <p>Na prática, o aplicativo usa esse acesso apenas para:</p>
-    <ul>
-      <li>criar a pasta <code>The Dumper</code> (e subpastas por data/hora) no Google Drive do usuário;</li>
-      <li>enviar para essa pasta o arquivo <code>.zip</code> gerado localmente a partir do dump do servidor FiveM do próprio usuário.</li>
-    </ul>
-    <p>O aplicativo <strong>não lê, não altera, não compartilha e não exclui</strong> outros arquivos do Google Drive do usuário. Ele também não acessa contatos, e-mails, calendário ou qualquer outro serviço do Google.</p>
+  </header>
 
-    <h2>2. Como os dados são usados</h2>
-    <p>Os dados acessados no Google Drive são usados unicamente para realizar o upload solicitado pelo usuário para a conta Google dele. O The Dumper não usa dados do Google para publicidade, não os vende, não os transfere a terceiros e não os utiliza para avaliar creditícia ou fins de empréstimo. O uso e a transferência das informações recebidas das APIs do Google seguem a Política de Dados do Usuário dos Serviços de API do Google, incluindo os requisitos de Uso Limitado (Limited Use).</p>
-    <p>O aplicativo não envia dados do Google nem o conteúdo dos dumps para servidores do desenvolvedor. Não há servidores de backend, telemetria, analytics ou anúncios no The Dumper.</p>
+  <main id="conteudo" class="wrap legal-wrap">
+    <div class="legal-hero">
+      <p class="eyebrow">Documento legal</p>
+      <h1>Política de Privacidade</h1>
+      <p class="legal-meta">The Dumper · Última atualização: 29 de dezembro de 2026</p>
+      <p class="legal-intro">Esta Política de Privacidade descreve como o aplicativo <strong>The Dumper</strong> ("aplicativo", "nós") trata as informações do usuário, incluindo os dados acessados por meio das APIs do Google. O The Dumper é um aplicativo local para Windows que baixa, compacta e, quando o usuário solicita, envia um arquivo <code>.zip</code> para o Google Drive do próprio usuário.</p>
+      <ul class="legal-badges" aria-label="Resumo">
+        <li>Escopo drive.file</li>
+        <li>Uso Limitado (Limited Use)</li>
+        <li>100% local no seu PC</li>
+      </ul>
+    </div>
 
-    <h2>3. Armazenamento local</h2>
-    <ul>
-      <li><strong>Token OAuth do Google Drive:</strong> fica armazenado localmente, apenas no computador do usuário, no arquivo <code>%APPDATA%\rclone\rclone.conf</code> do perfil do Windows.</li>
-      <li><strong>Token do servidor FiveM:</strong> quando o usuário escolhe lembrar, é salvo no <code>%APPDATA%\TheDumper\config.json</code> local, cifrado com a DPAPI do Windows.</li>
-      <li><strong>Dump e arquivo .zip:</strong> ficam na pasta de saída escolhida pelo usuário no próprio computador. O <code>.zip</code> criado exclusivamente para o upload é apagado automaticamente após o envio bem-sucedido.</li>
-    </ul>
-    <p>O desenvolvedor não tem acesso a esses arquivos nem ao token do Google do usuário.</p>
+    <div class="legal-layout">
+      <nav class="legal-toc" aria-label="Nesta página">
+        <h2>Nesta página</h2>
+        <ol>
+          <li><a href="#drive"><span>01</span> Dados acessados no Google Drive</a></li>
+          <li><a href="#uso"><span>02</span> Como os dados são usados</a></li>
+          <li><a href="#armazenamento"><span>03</span> Armazenamento local</a></li>
+          <li><a href="#compartilhamento"><span>04</span> Compartilhamento de dados</a></li>
+          <li><a href="#retencao"><span>05</span> Retenção e exclusão</a></li>
+          <li><a href="#seguranca"><span>06</span> Segurança</a></li>
+          <li><a href="#alteracoes"><span>07</span> Alterações nesta política</a></li>
+          <li><a href="#contato"><span>08</span> Contato</a></li>
+        </ol>
+      </nav>
 
-    <h2>4. Compartilhamento de dados</h2>
-    <p>O The Dumper não vende, aluga ou compartilha dados pessoais com terceiros. O único envio de dados ocorre entre o computador do usuário e o Google Drive da conta Google autorizada pelo próprio usuário, por meio da infraestrutura do Google. O Google trata esses dados conforme as próprias políticas de privacidade.</p>
+      <article class="legal-body">
+        <section id="drive" aria-labelledby="drive-title">
+          <h2 id="drive-title"><span class="sec-num">01</span> Dados acessados no Google Drive</h2>
+          <p>O The Dumper só acessa o Google Drive depois que o usuário clica em <strong>Upload Google Drive</strong> e autoriza o acesso na tela de consentimento do Google. O aplicativo utiliza exclusivamente o escopo:</p>
+          <div class="scope-card">
+            <span class="scope-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <div class="scope-body">
+              <p class="scope-label">Escopo OAuth utilizado</p>
+              <code>https://www.googleapis.com/auth/drive.file</code>
+              <p><strong>Ver, criar e editar somente os arquivos e pastas específicos que o The Dumper cria ou abre no Google Drive.</strong></p>
+            </div>
+          </div>
+          <p>Na prática, o aplicativo usa esse acesso apenas para:</p>
+          <ul>
+            <li>criar a pasta <code>The Dumper</code> (e subpastas por data/hora) no Google Drive do usuário;</li>
+            <li>enviar para essa pasta o arquivo <code>.zip</code> gerado localmente a partir do dump do servidor FiveM do próprio usuário.</li>
+          </ul>
+          <p>O aplicativo <strong>não lê, não altera, não compartilha e não exclui</strong> outros arquivos do Google Drive do usuário. Ele também não acessa contatos, e-mails, calendário ou qualquer outro serviço do Google.</p>
+        </section>
 
-    <h2>5. Retenção e exclusão</h2>
-    <p>O usuário tem controle total sobre os dados:</p>
-    <ul>
-      <li>Os arquivos enviados permanecem no Google Drive do usuário até que ele os apague.</li>
-      <li>O token OAuth pode ser revogado a qualquer momento em <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a> (removendo o acesso do The Dumper) ou apagando o remote <code>[gdrive]</code> do arquivo <code>%APPDATA%\rclone\rclone.conf</code>.</li>
-      <li>Os arquivos locais (dump, <code>.zip</code>, configurações e token do servidor) podem ser apagados pelo próprio usuário a qualquer momento.</li>
-    </ul>
+        <section id="uso" aria-labelledby="uso-title">
+          <h2 id="uso-title"><span class="sec-num">02</span> Como os dados são usados</h2>
+          <p>Os dados acessados no Google Drive são usados unicamente para realizar o upload solicitado pelo usuário para a conta Google dele. O The Dumper não usa dados do Google para publicidade, não os vende, não os transfere a terceiros e não os utiliza para avaliar crédito ou para fins de empréstimo. O uso e a transferência das informações recebidas das APIs do Google seguem a Política de Dados do Usuário dos Serviços de API do Google, incluindo os requisitos de Uso Limitado (Limited Use).</p>
+          <p>O aplicativo não envia dados do Google nem o conteúdo dos dumps para servidores do desenvolvedor. Não há servidores de backend, telemetria, analytics ou anúncios no The Dumper. Nenhum dado do Google é usado para treinar modelos de IA.</p>
+        </section>
 
-    <h2>6. Segurança</h2>
-    <p>O The Dumper armazena tokens apenas localmente no computador do usuário e usa a proteção DPAPI do Windows para o token do servidor FiveM. O acesso ao Google Drive utiliza OAuth 2.0 com o escopo mínimo <code>drive.file</code>.</p>
+        <section id="armazenamento" aria-labelledby="armazenamento-title">
+          <h2 id="armazenamento-title"><span class="sec-num">03</span> Armazenamento local</h2>
+          <ul>
+            <li><strong>Token OAuth do Google Drive:</strong> fica armazenado localmente, apenas no computador do usuário, no arquivo <code>%APPDATA%\rclone\rclone.conf</code> do perfil do Windows.</li>
+            <li><strong>Token do servidor FiveM:</strong> quando o usuário escolhe lembrar, é salvo no <code>%APPDATA%\TheDumper\config.json</code> local, cifrado com a DPAPI do Windows.</li>
+            <li><strong>Dump e arquivo .zip:</strong> ficam na pasta de saída escolhida pelo usuário no próprio computador. O <code>.zip</code> criado exclusivamente para o upload é apagado automaticamente após o envio bem-sucedido.</li>
+          </ul>
+          <p>O desenvolvedor não tem acesso a esses arquivos nem ao token do Google do usuário.</p>
+        </section>
 
-    <h2>7. Alterações nesta política</h2>
-    <p>Alterações nesta Política de Privacidade serão publicadas nesta página com atualização da data no topo. O uso continuado do aplicativo após a publicação de alterações indica ciência da política revisada.</p>
+        <section id="compartilhamento" aria-labelledby="compartilhamento-title">
+          <h2 id="compartilhamento-title"><span class="sec-num">04</span> Compartilhamento de dados</h2>
+          <p>O The Dumper não vende, aluga ou compartilha dados pessoais com terceiros. O único envio de dados ocorre entre o computador do usuário e o Google Drive da conta Google autorizada pelo próprio usuário, por meio da infraestrutura do Google. O Google trata esses dados conforme as próprias políticas de privacidade.</p>
+        </section>
 
-    <h2>8. Contato</h2>
-    <p>Para dúvidas sobre privacidade ou sobre o tratamento de dados pelo The Dumper, entre em contato pelo e-mail <a href="mailto:netstoctv@gmail.com">netstoctv@gmail.com</a>.</p>
+        <section id="retencao" aria-labelledby="retencao-title">
+          <h2 id="retencao-title"><span class="sec-num">05</span> Retenção e exclusão</h2>
+          <p>O usuário tem controle total sobre os dados:</p>
+          <ul>
+            <li>Os arquivos enviados permanecem no Google Drive do usuário até que ele os apague.</li>
+            <li>O token OAuth pode ser revogado a qualquer momento em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a> (removendo o acesso do The Dumper) ou apagando o remote <code>[gdrive]</code> do arquivo <code>%APPDATA%\rclone\rclone.conf</code>.</li>
+            <li>Os arquivos locais (dump, <code>.zip</code>, configurações e token do servidor) podem ser apagados pelo próprio usuário a qualquer momento.</li>
+          </ul>
+        </section>
 
-    <footer>
-      <a href="index.html">The Dumper</a> · <a href="mailto:netstoctv@gmail.com">netstoctv@gmail.com</a>
-    </footer>
+        <section id="seguranca" aria-labelledby="seguranca-title">
+          <h2 id="seguranca-title"><span class="sec-num">06</span> Segurança</h2>
+          <p>O The Dumper armazena tokens apenas localmente no computador do usuário e usa a proteção DPAPI do Windows para o token do servidor FiveM. O acesso ao Google Drive utiliza OAuth 2.0 com o escopo mínimo <code>drive.file</code>.</p>
+        </section>
+
+        <section id="alteracoes" aria-labelledby="alteracoes-title">
+          <h2 id="alteracoes-title"><span class="sec-num">07</span> Alterações nesta política</h2>
+          <p>Alterações nesta Política de Privacidade serão publicadas nesta página com atualização da data no topo. O uso continuado do aplicativo após a publicação de alterações indica ciência da política revisada.</p>
+        </section>
+
+        <section id="contato" aria-labelledby="contato-title">
+          <h2 id="contato-title"><span class="sec-num">08</span> Contato</h2>
+          <p>Para dúvidas sobre privacidade ou sobre o tratamento de dados pelo The Dumper, entre em contato pelo e-mail <a href="mailto:netstoctv@gmail.com">netstoctv@gmail.com</a>.</p>
+        </section>
+      </article>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="index.html" aria-label="The Dumper — página inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" focusable="false"><path d="M16 4.5v15.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9.4 13.2 16 19.8l6.6-6.6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 26h19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </span>
+        <span>The Dumper</span>
+      </a>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="mailto:netstoctv@gmail.com">netstoctv@gmail.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 The Dumper. Ferramenta para uso em recursos próprios ou autorizados. Não afiliada à Cfx.re, Rockstar Games ou Take-Two Interactive. Google Drive é um serviço do Google LLC.</p>
+    </div>
+  </footer>
 </body>
 </html>
